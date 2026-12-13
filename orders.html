@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Western Plate - Orders Management">
+    <title>Orders | The Western Plate</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h4>The Western Plate</h4>
+            <p>Restaurant Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="menus.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="orders.html" class="active">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="reports.html">Sales Reports</a>
+            <a href="index.html" class="logout-link">Logout</a>
+        </nav>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <main class="container-fluid p-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                <div>
+                    <h2 class="fw-bold">Orders Management</h2>
+                    <p class="text-secondary mb-0">
+                        Manage and monitor all restaurant orders.
+                    </p>
+                </div>
+
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addOrderModal">
+                    + Add New Order
+                </button>
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Total Orders</p>
+                        <h3 class="fw-bold" id="totalOrders">6</h3>
+                        <small class="text-secondary">All restaurant orders</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Pending Orders</p>
+                        <h3 class="fw-bold text-warning" id="pendingOrders">2</h3>
+                        <small class="text-secondary">Orders awaiting confirmation</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Completed Orders</p>
+                        <h3 class="fw-bold text-success" id="completedOrders">2</h3>
+                        <small class="text-secondary">Successfully completed</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ORDERS TABLE -->
+            <div class="card dashboard-card p-4">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">Restaurant Orders</h5>
+                        <p class="text-secondary small mb-0">
+                            View and manage customer orders.
+                        </p>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <!-- SEARCH ORDER -->
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="searchOrder"
+                            placeholder="Search order..."
+                            style="max-width: 220px;"
+                        >
+
+                        <!-- FILTER STATUS -->
+                        <select class="form-select" id="statusFilter" style="max-width: 160px;">
+                            <option value="All">All Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Preparing">Preparing</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+
+                    </div>
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Order Date</th>
+                                <th>Food Ordered</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderTable">
+
+                            <tr>
+                                <td class="order-id fw-semibold">ORD001</td>
+                                <td class="customer-name">Aina</td>
+                                <td>09/12/2026</td>
+                                <td>Grilled Beef Steak</td>
+                                <td class="order-price">RM70.00</td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="order-id fw-semibold">ORD002</td>
+                                <td class="customer-name">Adam</td>
+                                <td>09/12/2026</td>
+                                <td>Chicken Chop</td>
+                                <td class="order-price">RM25.00</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">Preparing</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="order-id fw-semibold">ORD003</td>
+                                <td class="customer-name">Sofia</td>
+                                <td>08/12/2026</td>
+                                <td>Classic Chicken Pizza</td>
+                                <td class="order-price">RM35.00</td>
+                                <td>
+                                    <span class="badge bg-success">Completed</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="order-id fw-semibold">ORD004</td>
+                                <td class="customer-name">Daniel</td>
+                                <td>08/12/2026</td>
+                                <td>Creamy Carbonara</td>
+                                <td class="order-price">RM28.00</td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="order-id fw-semibold">ORD005</td>
+                                <td class="customer-name">Farah</td>
+                                <td>07/12/2026</td>
+                                <td>French Fries</td>
+                                <td class="order-price">RM12.00</td>
+                                <td>
+                                    <span class="badge bg-success">Completed</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="order-id fw-semibold">ORD006</td>
+                                <td class="customer-name">Haziq</td>
+                                <td>07/12/2026</td>
+                                <td>Iced Lemon Tea</td>
+                                <td class="order-price">RM8.00</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">Preparing</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="noOrderMessage" class="text-center text-secondary mt-3" style="display: none;">
+                    No orders found.
+                </p>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="text-center text-secondary py-3">
+            © 2026 The Western Plate. All Rights Reserved.
+        </footer>
+
+    </div>
+
+
+
+    <!-- ADD NEW ORDER MODAL -->
+    <div class="modal fade" id="addOrderModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Add New Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="addOrderForm">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="newCustomerName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Order Date</label>
+                            <input type="date" class="form-control" id="newOrderDate" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Food Ordered</label>
+                            <input type="text" class="form-control" id="newFoodOrdered" placeholder="Enter food name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Total Price (RM)</label>
+                            <input type="number" class="form-control" id="newOrderPrice" min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Order Status</label>
+                            <select class="form-select" id="newOrderStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Preparing">Preparing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Add Order</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EDIT ORDER MODAL -->
+    <div class="modal fade" id="editOrderModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Edit Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="editOrderForm">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="editCustomerName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Order Date</label>
+                            <input type="date" class="form-control" id="editOrderDate" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Food Ordered</label>
+                            <input type="text" class="form-control" id="editFoodOrdered" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Total Price (RM)</label>
+                            <input type="number" class="form-control" id="editOrderPrice" min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Order Status</label>
+                            <select class="form-select" id="editOrderStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Preparing">Preparing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script>
+
+        // Mengambil elemen penting daripada halaman
+        const orderTable = document.getElementById("orderTable");
+        const searchOrder = document.getElementById("searchOrder");
+        const statusFilter = document.getElementById("statusFilter");
+
+        // Menyimpan order yang sedang dipilih untuk diedit
+        let selectedOrder = null;
+
+
+        // Menjana ID order secara automatik
+        function generateOrderID() {
+
+            const rows = orderTable.querySelectorAll("tr");
+
+            let highestNumber = 0;
+
+            rows.forEach(row => {
+                const orderID = row.querySelector(".order-id").textContent;
+                const number = parseInt(orderID.replace("ORD", ""));
+
+                if (number > highestNumber) {
+                    highestNumber = number;
+                }
+            });
+
+            return "ORD" + String(highestNumber + 1).padStart(3, "0");
+        }
+
+
+        // Menukar format tarikh daripada YYYY-MM-DD kepada DD/MM/YYYY
+        function formatDate(dateValue) {
+
+            const parts = dateValue.split("-");
+
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+
+        // Menukar format tarikh daripada DD/MM/YYYY kepada YYYY-MM-DD
+        function convertDate(dateValue) {
+
+            const parts = dateValue.split("/");
+
+            return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+
+
+        // Menentukan warna badge berdasarkan status order
+        function getStatusBadge(status) {
+
+            if (status === "Pending") {
+                return '<span class="badge bg-warning text-dark">Pending</span>';
+            }
+
+            if (status === "Preparing") {
+                return '<span class="badge bg-info text-dark">Preparing</span>';
+            }
+
+            if (status === "Completed") {
+                return '<span class="badge bg-success">Completed</span>';
+            }
+
+            return '<span class="badge bg-danger">Cancelled</span>';
+        }
+
+
+        // Mengira jumlah order mengikut status
+        function updateOrderSummary() {
+
+            const rows = orderTable.querySelectorAll("tr");
+
+            let pending = 0;
+            let completed = 0;
+
+            rows.forEach(row => {
+
+                const status = row.querySelector(".badge").textContent.trim();
+
+                if (status === "Pending") {
+                    pending++;
+                }
+
+                if (status === "Completed") {
+                    completed++;
+                }
+
+            });
+
+            document.getElementById("totalOrders").textContent = rows.length;
+            document.getElementById("pendingOrders").textContent = pending;
+            document.getElementById("completedOrders").textContent = completed;
+        }
+
+
+        // Fungsi carian dan penapisan order
+        function filterOrders() {
+
+            const keyword = searchOrder.value.toLowerCase();
+            const selectedStatus = statusFilter.value;
+
+            const rows = orderTable.querySelectorAll("tr");
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+
+                const rowText = row.textContent.toLowerCase();
+                const rowStatus = row.querySelector(".badge").textContent.trim();
+
+                const matchesSearch = rowText.includes(keyword);
+
+                const matchesStatus =
+                    selectedStatus === "All" || rowStatus === selectedStatus;
+
+                if (matchesSearch && matchesStatus) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noOrderMessage").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+
+        // Menjalankan carian apabila pengguna menaip
+        searchOrder.addEventListener("input", filterOrders);
+
+        // Menjalankan penapisan apabila status dipilih
+        statusFilter.addEventListener("change", filterOrders);
+
+
+
+        // Menambah order baharu
+        document.getElementById("addOrderForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const customer = document.getElementById("newCustomerName").value.trim();
+            const date = document.getElementById("newOrderDate").value;
+            const food = document.getElementById("newFoodOrdered").value.trim();
+            const price = parseFloat(document.getElementById("newOrderPrice").value);
+            const status = document.getElementById("newOrderStatus").value;
+
+            if (!customer || !date || !food || !Number.isFinite(price) || price <= 0) {
+                alert("Please enter valid order information.");
+                return;
+            }
+
+            const orderID = generateOrderID();
+
+            const newRow = document.createElement("tr");
+
+            newRow.innerHTML = `
+                <td class="order-id fw-semibold"></td>
+                <td class="customer-name"></td>
+                <td></td>
+                <td></td>
+                <td class="order-price"></td>
+                <td>${getStatusBadge(status)}</td>
+                <td>
+                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                </td>
+            `;
+
+            // Memasukkan maklumat sebagai teks supaya input tidak dianggap sebagai HTML
+            newRow.querySelector(".order-id").textContent = orderID;
+            newRow.querySelector(".customer-name").textContent = customer;
+            newRow.cells[2].textContent = formatDate(date);
+            newRow.cells[3].textContent = food;
+            newRow.querySelector(".order-price").textContent = "RM" + price.toFixed(2);
+
+            orderTable.appendChild(newRow);
+
+            updateOrderSummary();
+            filterOrders();
+
+            document.getElementById("addOrderForm").reset();
+
+            bootstrap.Modal.getInstance(document.getElementById("addOrderModal")).hide();
+
+            alert("New order added successfully!");
+
+        });
+
+
+
+        // Mengendalikan fungsi Edit dan Delete
+        orderTable.addEventListener("click", function(event) {
+
+            const row = event.target.closest("tr");
+
+            if (!row) return;
+
+
+            // Membuka borang Edit
+            if (event.target.classList.contains("edit-btn")) {
+
+                selectedOrder = row;
+
+                document.getElementById("editCustomerName").value =
+                    row.querySelector(".customer-name").textContent;
+
+                document.getElementById("editOrderDate").value =
+                    convertDate(row.cells[2].textContent);
+
+                document.getElementById("editFoodOrdered").value =
+                    row.cells[3].textContent;
+
+                document.getElementById("editOrderPrice").value =
+                    parseFloat(row.querySelector(".order-price").textContent.replace("RM", ""));
+
+                document.getElementById("editOrderStatus").value =
+                    row.querySelector(".badge").textContent.trim();
+
+                const editModal = new bootstrap.Modal(
+                    document.getElementById("editOrderModal")
+                );
+
+                editModal.show();
+
+            }
+
+
+            // Memadam order
+            if (event.target.classList.contains("delete-btn")) {
+
+                const orderID = row.querySelector(".order-id").textContent;
+
+                if (confirm(`Are you sure you want to delete order ${orderID}?`)) {
+
+                    row.remove();
+
+                    updateOrderSummary();
+                    filterOrders();
+
+                }
+
+            }
+
+        });
+
+
+
+        // Menyimpan perubahan order yang telah diedit
+        document.getElementById("editOrderForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!selectedOrder) return;
+
+            const customer = document.getElementById("editCustomerName").value.trim();
+            const date = document.getElementById("editOrderDate").value;
+            const food = document.getElementById("editFoodOrdered").value.trim();
+            const price = parseFloat(document.getElementById("editOrderPrice").value);
+            const status = document.getElementById("editOrderStatus").value;
+
+            if (!customer || !date || !food || !Number.isFinite(price) || price <= 0) {
+                alert("Please enter valid order information.");
+                return;
+            }
+
+            selectedOrder.querySelector(".customer-name").textContent = customer;
+            selectedOrder.cells[2].textContent = formatDate(date);
+            selectedOrder.cells[3].textContent = food;
+            selectedOrder.querySelector(".order-price").textContent = "RM" + price.toFixed(2);
+
+            selectedOrder.cells[5].innerHTML = getStatusBadge(status);
+
+            updateOrderSummary();
+            filterOrders();
+
+            bootstrap.Modal.getInstance(document.getElementById("editOrderModal")).hide();
+
+            alert("Order updated successfully!");
+
+            selectedOrder = null;
+
+        });
+
+
+        // Memaparkan jumlah order semasa halaman dibuka
+        updateOrderSummary();
+
+    </script>
+
+</body>
+</html>

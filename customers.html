@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Western Plate - Customers Management">
+    <title>Customers | The Western Plate</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h4>The Western Plate</h4>
+            <p>Restaurant Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="menus.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="orders.html">Orders</a>
+            <a href="customers.html" class="active">Customers</a>
+            <a href="reports.html">Sales Reports</a>
+            <a href="index.html" class="logout-link">Logout</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <main class="container-fluid p-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+
+                <div>
+                    <h2 class="fw-bold">Customers Management</h2>
+                    <p class="text-secondary mb-0">
+                        Manage and monitor restaurant customer information.
+                    </p>
+                </div>
+
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+                    + Add New Customer
+                </button>
+
+            </div>
+
+
+            <!-- CUSTOMER SUMMARY -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Total Customers</p>
+                        <h3 class="fw-bold" id="totalCustomers">6</h3>
+                        <small class="text-secondary">All registered customers</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">New Customers</p>
+                        <h3 class="fw-bold text-warning" id="newCustomers">3</h3>
+                        <small class="text-secondary">Joined this month</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Active Customers</p>
+                        <h3 class="fw-bold text-success" id="activeCustomers">5</h3>
+                        <small class="text-secondary">Currently active</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER TABLE -->
+            <div class="card dashboard-card p-4">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+
+                    <div>
+                        <h5 class="fw-bold mb-1">Customer Information</h5>
+                        <p class="text-secondary small mb-0">
+                            View and manage registered restaurant customers.
+                        </p>
+                    </div>
+
+                    <!-- SEARCH AND FILTER -->
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="searchCustomer"
+                            placeholder="Search customer..."
+                            style="max-width: 230px;"
+                        >
+
+                        <select class="form-select" id="customerStatusFilter" style="max-width: 150px;">
+                            <option value="All">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER TABLE -->
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Customer Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Join Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTable">
+
+                            <tr>
+                                <td class="customer-id fw-semibold">CUS001</td>
+                                <td class="customer-name">Aina</td>
+                                <td>aina@gmail.com</td>
+                                <td>012-3456789</td>
+                                <td>09/12/2026</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="customer-id fw-semibold">CUS002</td>
+                                <td class="customer-name">Adam</td>
+                                <td>adam@gmail.com</td>
+                                <td>013-4567890</td>
+                                <td>08/12/2026</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="customer-id fw-semibold">CUS003</td>
+                                <td class="customer-name">Sofia</td>
+                                <td>sofia@gmail.com</td>
+                                <td>014-5678901</td>
+                                <td>07/12/2026</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="customer-id fw-semibold">CUS004</td>
+                                <td class="customer-name">Daniel</td>
+                                <td>daniel@gmail.com</td>
+                                <td>016-6789012</td>
+                                <td>25/11/2026</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="customer-id fw-semibold">CUS005</td>
+                                <td class="customer-name">Farah</td>
+                                <td>farah@gmail.com</td>
+                                <td>017-7890123</td>
+                                <td>15/10/2026</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="customer-id fw-semibold">CUS006</td>
+                                <td class="customer-name">Haziq</td>
+                                <td>haziq@gmail.com</td>
+                                <td>018-8901234</td>
+                                <td>20/09/2026</td>
+                                <td><span class="badge bg-danger">Inactive</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="noCustomerMessage" class="text-center text-secondary mt-3" style="display: none;">
+                    No customers found.
+                </p>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="text-center text-secondary py-3">
+            © 2026 The Western Plate. All Rights Reserved.
+        </footer>
+
+    </div>
+
+
+
+    <!-- ADD CUSTOMER MODAL -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Add New Customer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="addCustomerForm">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="newCustomerName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="newCustomerEmail" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="newCustomerPhone" placeholder="012-3456789" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Join Date</label>
+                            <input type="date" class="form-control" id="newCustomerDate" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Status</label>
+                            <select class="form-select" id="newCustomerStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Add Customer</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EDIT CUSTOMER MODAL -->
+    <div class="modal fade" id="editCustomerModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Edit Customer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="editCustomerForm">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="editCustomerName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="editCustomerEmail" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="editCustomerPhone" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Join Date</label>
+                            <input type="date" class="form-control" id="editCustomerDate" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Status</label>
+                            <select class="form-select" id="editCustomerStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script>
+
+        // Mengambil elemen penting daripada halaman
+        const customerTable = document.getElementById("customerTable");
+        const searchCustomer = document.getElementById("searchCustomer");
+        const customerStatusFilter = document.getElementById("customerStatusFilter");
+
+        // Menyimpan pelanggan yang sedang dipilih untuk diedit
+        let selectedCustomer = null;
+
+
+        // Menjana Customer ID secara automatik
+        function generateCustomerID() {
+
+            const rows = customerTable.querySelectorAll("tr");
+
+            let highestNumber = 0;
+
+            rows.forEach(row => {
+
+                const customerID = row.querySelector(".customer-id").textContent;
+                const number = parseInt(customerID.replace("CUS", ""));
+
+                if (number > highestNumber) {
+                    highestNumber = number;
+                }
+
+            });
+
+            return "CUS" + String(highestNumber + 1).padStart(3, "0");
+        }
+
+
+        // Menukar format tarikh daripada YYYY-MM-DD kepada DD/MM/YYYY
+        function formatDate(dateValue) {
+
+            const parts = dateValue.split("-");
+
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+
+        // Menukar format tarikh daripada DD/MM/YYYY kepada YYYY-MM-DD
+        function convertDate(dateValue) {
+
+            const parts = dateValue.split("/");
+
+            return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+
+
+        // Menentukan warna badge berdasarkan status pelanggan
+        function getCustomerBadge(status) {
+
+            if (status === "Active") {
+                return '<span class="badge bg-success">Active</span>';
+            }
+
+            return '<span class="badge bg-danger">Inactive</span>';
+        }
+
+
+        // Mengira jumlah pelanggan berdasarkan maklumat semasa
+        function updateCustomerSummary() {
+
+            const rows = customerTable.querySelectorAll("tr");
+
+            let active = 0;
+            let newCount = 0;
+
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+
+            rows.forEach(row => {
+
+                const status = row.querySelector(".badge").textContent.trim();
+
+                if (status === "Active") {
+                    active++;
+                }
+
+                // Mengira pelanggan yang mendaftar pada bulan dan tahun semasa
+                const dateParts = row.cells[4].textContent.split("/");
+
+                const day = parseInt(dateParts[0]);
+                const month = parseInt(dateParts[1]) - 1;
+                const year = parseInt(dateParts[2]);
+
+                const joinedDate = new Date(year, month, day);
+
+                if (
+                    joinedDate.getMonth() === currentMonth &&
+                    joinedDate.getFullYear() === currentYear
+                ) {
+                    newCount++;
+                }
+
+            });
+
+            document.getElementById("totalCustomers").textContent = rows.length;
+            document.getElementById("activeCustomers").textContent = active;
+            document.getElementById("newCustomers").textContent = newCount;
+        }
+
+
+        // Fungsi carian dan penapisan pelanggan
+        function filterCustomers() {
+
+            const keyword = searchCustomer.value.toLowerCase();
+            const selectedStatus = customerStatusFilter.value;
+
+            const rows = customerTable.querySelectorAll("tr");
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+
+                const rowText = row.textContent.toLowerCase();
+                const rowStatus = row.querySelector(".badge").textContent.trim();
+
+                const matchesSearch = rowText.includes(keyword);
+
+                const matchesStatus =
+                    selectedStatus === "All" || rowStatus === selectedStatus;
+
+                if (matchesSearch && matchesStatus) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noCustomerMessage").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+
+        // Menjalankan carian apabila pengguna menaip
+        searchCustomer.addEventListener("input", filterCustomers);
+
+        // Menjalankan penapisan apabila status dipilih
+        customerStatusFilter.addEventListener("change", filterCustomers);
+
+
+
+        // Menambah pelanggan baharu
+        document.getElementById("addCustomerForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("newCustomerName").value.trim();
+            const email = document.getElementById("newCustomerEmail").value.trim();
+            const phone = document.getElementById("newCustomerPhone").value.trim();
+            const date = document.getElementById("newCustomerDate").value;
+            const status = document.getElementById("newCustomerStatus").value;
+
+            if (!name || !email || !phone || !date) {
+                alert("Please complete all customer information.");
+                return;
+            }
+
+            // Mengelakkan alamat email yang sama
+            const duplicateEmail = [...customerTable.querySelectorAll("tr")]
+                .some(row => row.cells[2].textContent.toLowerCase() === email.toLowerCase());
+
+            if (duplicateEmail) {
+                alert("This email address is already registered!");
+                return;
+            }
+
+            const customerID = generateCustomerID();
+
+            const newRow = document.createElement("tr");
+
+            newRow.innerHTML = `
+                <td class="customer-id fw-semibold"></td>
+                <td class="customer-name"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>${getCustomerBadge(status)}</td>
+                <td>
+                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                </td>
+            `;
+
+            // Memasukkan maklumat pelanggan sebagai teks
+            newRow.querySelector(".customer-id").textContent = customerID;
+            newRow.querySelector(".customer-name").textContent = name;
+            newRow.cells[2].textContent = email;
+            newRow.cells[3].textContent = phone;
+            newRow.cells[4].textContent = formatDate(date);
+
+            customerTable.appendChild(newRow);
+
+            updateCustomerSummary();
+            filterCustomers();
+
+            document.getElementById("addCustomerForm").reset();
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("addCustomerModal")
+            ).hide();
+
+            alert("New customer added successfully!");
+
+        });
+
+
+
+        // Mengendalikan fungsi Edit dan Delete
+        customerTable.addEventListener("click", function(event) {
+
+            const row = event.target.closest("tr");
+
+            if (!row) return;
+
+
+            // Membuka borang Edit
+            if (event.target.classList.contains("edit-btn")) {
+
+                selectedCustomer = row;
+
+                document.getElementById("editCustomerName").value =
+                    row.querySelector(".customer-name").textContent;
+
+                document.getElementById("editCustomerEmail").value =
+                    row.cells[2].textContent;
+
+                document.getElementById("editCustomerPhone").value =
+                    row.cells[3].textContent;
+
+                document.getElementById("editCustomerDate").value =
+                    convertDate(row.cells[4].textContent);
+
+                document.getElementById("editCustomerStatus").value =
+                    row.querySelector(".badge").textContent.trim();
+
+                const editModal = new bootstrap.Modal(
+                    document.getElementById("editCustomerModal")
+                );
+
+                editModal.show();
+
+            }
+
+
+            // Memadam maklumat pelanggan
+            if (event.target.classList.contains("delete-btn")) {
+
+                const customerID = row.querySelector(".customer-id").textContent;
+
+                if (confirm(`Are you sure you want to delete customer ${customerID}?`)) {
+
+                    row.remove();
+
+                    updateCustomerSummary();
+                    filterCustomers();
+
+                }
+
+            }
+
+        });
+
+
+
+        // Menyimpan perubahan maklumat pelanggan
+        document.getElementById("editCustomerForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!selectedCustomer) return;
+
+            const name = document.getElementById("editCustomerName").value.trim();
+            const email = document.getElementById("editCustomerEmail").value.trim();
+            const phone = document.getElementById("editCustomerPhone").value.trim();
+            const date = document.getElementById("editCustomerDate").value;
+            const status = document.getElementById("editCustomerStatus").value;
+
+            if (!name || !email || !phone || !date) {
+                alert("Please complete all customer information.");
+                return;
+            }
+
+            // Memastikan email tidak digunakan oleh pelanggan lain
+            const duplicateEmail = [...customerTable.querySelectorAll("tr")]
+                .some(row =>
+                    row !== selectedCustomer &&
+                    row.cells[2].textContent.toLowerCase() === email.toLowerCase()
+                );
+
+            if (duplicateEmail) {
+                alert("This email address is already registered!");
+                return;
+            }
+
+            selectedCustomer.querySelector(".customer-name").textContent = name;
+            selectedCustomer.cells[2].textContent = email;
+            selectedCustomer.cells[3].textContent = phone;
+            selectedCustomer.cells[4].textContent = formatDate(date);
+            selectedCustomer.cells[5].innerHTML = getCustomerBadge(status);
+
+            updateCustomerSummary();
+            filterCustomers();
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("editCustomerModal")
+            ).hide();
+
+            alert("Customer information updated successfully!");
+
+            selectedCustomer = null;
+
+        });
+
+
+        // Memaparkan jumlah pelanggan semasa halaman dibuka
+        updateCustomerSummary();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Western Plate - Sales Reports">
+    <title>Sales Reports | The Western Plate</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Gaya tambahan untuk Sales Reports */
+        .report-card {
+            background-color: #fffaf6;
+            border: 1px solid #e5d8c5;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .report-chart {
+            position: relative;
+            height: 320px;
+            width: 100%;
+        }
+
+        .report-table th {
+            background-color: #f3e8d9;
+            color: #765343;
+            white-space: nowrap;
+        }
+
+        .report-filter {
+            max-width: 190px;
+        }
+
+        .report-label {
+            color: #806f62;
+            font-size: 14px;
+        }
+
+        .report-value {
+            color: #765343;
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 576px) {
+            .report-chart {
+                height: 260px;
+            }
+
+            .report-filter {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .report-value {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h4>The Western Plate</h4>
+            <p>Restaurant Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="menus.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="orders.html">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="reports.html" class="active">Sales Reports</a>
+            <a href="index.html" class="logout-link">Logout</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <main class="container-fluid p-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+
+                <div>
+                    <h2 class="fw-bold">Sales Reports</h2>
+                    <p class="text-secondary mb-0">
+                        Monitor restaurant sales and business performance.
+                    </p>
+                </div>
+
+                <div>
+                    <select class="form-select report-filter" id="reportPeriod">
+                        <option value="all">All Months</option>
+                        <option value="first">First Quarter</option>
+                        <option value="second">Second Quarter</option>
+                        <option value="third">Third Quarter</option>
+                        <option value="fourth">Fourth Quarter</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- SALES SUMMARY -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="report-card">
+                        <p class="report-label mb-2">Total Revenue</p>
+                        <h3 class="report-value" id="totalRevenue">RM 28,700</h3>
+                        <small class="text-success">Restaurant sales revenue</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="report-card">
+                        <p class="report-label mb-2">Total Orders</p>
+                        <h3 class="report-value" id="totalSalesOrders">580</h3>
+                        <small class="text-secondary">Total recorded orders</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="report-card">
+                        <p class="report-label mb-2">Average Order Value</p>
+                        <h3 class="report-value" id="averageOrderValue">RM 49.48</h3>
+                        <small class="text-secondary">Average spending per order</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- MONTHLY SALES CHART -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-lg-8">
+
+                    <div class="card dashboard-card p-4 h-100">
+
+                        <div class="mb-3">
+                            <h5 class="fw-bold mb-1">Monthly Sales Overview</h5>
+                            <p class="text-secondary small mb-0">
+                                Sales revenue performance throughout the year.
+                            </p>
+                        </div>
+
+                        <div class="report-chart">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SALES INFORMATION -->
+                <div class="col-lg-4">
+
+                    <div class="card dashboard-card p-4 h-100">
+
+                        <h5 class="fw-bold mb-3">Sales Information</h5>
+
+                        <div class="mb-4">
+                            <p class="report-label mb-1">Highest Sales Month</p>
+                            <h4 class="fw-bold" id="highestMonth">December</h4>
+                            <span class="text-success small" id="highestRevenue">RM 4,200</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-4">
+                            <p class="report-label mb-1">Lowest Sales Month</p>
+                            <h4 class="fw-bold" id="lowestMonth">February</h4>
+                            <span class="text-danger small" id="lowestRevenue">RM 1,500</span>
+                        </div>
+
+                        <hr>
+
+                        <div>
+                            <p class="report-label mb-1">Total Sales Months</p>
+                            <h4 class="fw-bold" id="totalMonths">12 Months</h4>
+                            <small class="text-secondary">Sales reporting period</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALES PERFORMANCE TABLE -->
+            <div class="card dashboard-card p-4 mb-4">
+
+                <div class="mb-3">
+                    <h5 class="fw-bold mb-1">Sales Performance</h5>
+                    <p class="text-secondary small mb-0">
+                        Detailed monthly sales records.
+                    </p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle report-table">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Month</th>
+                                <th>Total Orders</th>
+                                <th>Total Revenue</th>
+                                <th>Average Order Value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salesTable">
+
+                            <tr>
+                                <td>1</td>
+                                <td>January</td>
+                                <td>40</td>
+                                <td>RM 2,500</td>
+                                <td>RM 62.50</td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>February</td>
+                                <td>30</td>
+                                <td>RM 1,500</td>
+                                <td>RM 50.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>March</td>
+                                <td>45</td>
+                                <td>RM 2,800</td>
+                                <td>RM 62.22</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>April</td>
+                                <td>50</td>
+                                <td>RM 3,200</td>
+                                <td>RM 64.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td>May</td>
+                                <td>38</td>
+                                <td>RM 2,100</td>
+                                <td>RM 55.26</td>
+                            </tr>
+
+                            <tr>
+                                <td>6</td>
+                                <td>June</td>
+                                <td>55</td>
+                                <td>RM 3,500</td>
+                                <td>RM 63.64</td>
+                            </tr>
+
+                            <tr>
+                                <td>7</td>
+                                <td>July</td>
+                                <td>42</td>
+                                <td>RM 2,400</td>
+                                <td>RM 57.14</td>
+                            </tr>
+
+                            <tr>
+                                <td>8</td>
+                                <td>August</td>
+                                <td>48</td>
+                                <td>RM 2,700</td>
+                                <td>RM 56.25</td>
+                            </tr>
+
+                            <tr>
+                                <td>9</td>
+                                <td>September</td>
+                                <td>52</td>
+                                <td>RM 3,000</td>
+                                <td>RM 57.69</td>
+                            </tr>
+
+                            <tr>
+                                <td>10</td>
+                                <td>October</td>
+                                <td>60</td>
+                                <td>RM 3,800</td>
+                                <td>RM 63.33</td>
+                            </tr>
+
+                            <tr>
+                                <td>11</td>
+                                <td>November</td>
+                                <td>55</td>
+                                <td>RM 3,000</td>
+                                <td>RM 54.55</td>
+                            </tr>
+
+                            <tr>
+                                <td>12</td>
+                                <td>December</td>
+                                <td>65</td>
+                                <td>RM 4,200</td>
+                                <td>RM 64.62</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- BEST SELLING PRODUCTS -->
+            <div class="card dashboard-card p-4">
+
+                <div class="mb-3">
+                    <h5 class="fw-bold mb-1">Best-Selling Products</h5>
+                    <p class="text-secondary small mb-0">
+                        Most popular food items based on recorded sales.
+                    </p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Units Sold</th>
+                                <th>Sales Revenue</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td><span class="badge bg-warning text-dark">1</span></td>
+                                <td class="fw-semibold">Grilled Beef Steak</td>
+                                <td>Main Course</td>
+                                <td>120</td>
+                                <td>RM 8,400</td>
+                            </tr>
+
+                            <tr>
+                                <td><span class="badge bg-secondary">2</span></td>
+                                <td class="fw-semibold">Classic Chicken Pizza</td>
+                                <td>Pizza</td>
+                                <td>95</td>
+                                <td>RM 3,325</td>
+                            </tr>
+
+                            <tr>
+                                <td><span class="badge bg-secondary">3</span></td>
+                                <td class="fw-semibold">Creamy Carbonara</td>
+                                <td>Pasta</td>
+                                <td>85</td>
+                                <td>RM 2,380</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td class="fw-semibold">Grilled Chicken Chop</td>
+                                <td>Main Course</td>
+                                <td>75</td>
+                                <td>RM 1,875</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td class="fw-semibold">French Fries</td>
+                                <td>Appetizer</td>
+                                <td>60</td>
+                                <td>RM 720</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="text-center text-secondary py-3">
+            © 2026 The Western Plate. All Rights Reserved.
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script>
+
+        // Menyimpan data jualan bulanan restoran
+        const monthlySales = [
+            { month: "January", orders: 40, revenue: 2500 },
+            { month: "February", orders: 30, revenue: 1500 },
+            { month: "March", orders: 45, revenue: 2800 },
+            { month: "April", orders: 50, revenue: 3200 },
+            { month: "May", orders: 38, revenue: 2100 },
+            { month: "June", orders: 55, revenue: 3500 },
+            { month: "July", orders: 42, revenue: 2400 },
+            { month: "August", orders: 48, revenue: 2700 },
+            { month: "September", orders: 52, revenue: 3000 },
+            { month: "October", orders: 60, revenue: 3800 },
+            { month: "November", orders: 55, revenue: 3000 },
+            { month: "December", orders: 65, revenue: 4200 }
+        ];
+
+
+        // Menetapkan kategori bulan untuk setiap suku tahun
+        const quarterMonths = {
+            first: ["January", "February", "March"],
+            second: ["April", "May", "June"],
+            third: ["July", "August", "September"],
+            fourth: ["October", "November", "December"]
+        };
+
+
+        // Mendapatkan elemen chart
+        const chartCanvas = document.getElementById("salesChart");
+
+        // Membina bar chart menggunakan Chart.js
+        const salesChart = new Chart(chartCanvas, {
+
+            type: "bar",
+
+            data: {
+                labels: monthlySales.map(item => item.month),
+
+                datasets: [{
+                    label: "Sales Revenue (RM)",
+                    data: monthlySales.map(item => item.revenue),
+                    backgroundColor: "#B88646",
+                    borderColor: "#765343",
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "top"
+                    }
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return "RM " + value.toLocaleString();
+                            }
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+
+        // Mengemas kini maklumat laporan berdasarkan tempoh yang dipilih
+        function updateSalesReport() {
+
+            const selectedPeriod = document.getElementById("reportPeriod").value;
+
+            let filteredSales = monthlySales;
+
+            if (selectedPeriod !== "all") {
+
+                const selectedMonths = quarterMonths[selectedPeriod];
+
+                filteredSales = monthlySales.filter(item =>
+                    selectedMonths.includes(item.month)
+                );
+
+            }
+
+
+            // Mengira jumlah jualan dan pesanan
+            const totalRevenue = filteredSales.reduce(
+                (sum, item) => sum + item.revenue, 0
+            );
+
+            const totalOrders = filteredSales.reduce(
+                (sum, item) => sum + item.orders, 0
+            );
+
+            const averageOrderValue = totalOrders > 0
+                ? totalRevenue / totalOrders
+                : 0;
+
+
+            // Mengemas kini summary cards
+            document.getElementById("totalRevenue").textContent =
+                "RM " + totalRevenue.toLocaleString("en-MY");
+
+            document.getElementById("totalSalesOrders").textContent =
+                totalOrders.toLocaleString("en-MY");
+
+            document.getElementById("averageOrderValue").textContent =
+                "RM " + averageOrderValue.toFixed(2);
+
+
+            // Menentukan bulan dengan jualan tertinggi dan terendah
+            const highest = filteredSales.reduce((a, b) =>
+                a.revenue > b.revenue ? a : b
+            );
+
+            const lowest = filteredSales.reduce((a, b) =>
+                a.revenue < b.revenue ? a : b
+            );
+
+
+            document.getElementById("highestMonth").textContent =
+                filteredSales.length ? highest.month : "-";
+
+            document.getElementById("highestRevenue").textContent =
+                filteredSales.length
+                    ? "RM " + highest.revenue.toLocaleString("en-MY")
+                    : "No sales data";
+
+            document.getElementById("lowestMonth").textContent =
+                filteredSales.length ? lowest.month : "-";
+
+            document.getElementById("lowestRevenue").textContent =
+                filteredSales.length
+                    ? "RM " + lowest.revenue.toLocaleString("en-MY")
+                    : "No sales data";
+
+            document.getElementById("totalMonths").textContent =
+                filteredSales.length + (filteredSales.length === 1 ? " Month" : " Months");
+
+
+            // Mengemas kini chart berdasarkan tempoh pilihan
+            salesChart.data.labels = filteredSales.map(item => item.month);
+
+            salesChart.data.datasets[0].data =
+                filteredSales.map(item => item.revenue);
+
+            salesChart.update();
+
+
+            // Mengemas kini jadual jualan bulanan
+            const salesTable = document.getElementById("salesTable");
+
+            salesTable.innerHTML = "";
+
+            filteredSales.forEach((item, index) => {
+
+                const average = item.orders > 0
+                    ? item.revenue / item.orders
+                    : 0;
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    index + 1,
+                    item.month,
+                    item.orders,
+                    "RM " + item.revenue.toLocaleString("en-MY"),
+                    "RM " + average.toFixed(2)
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                salesTable.appendChild(row);
+
+            });
+
+        }
+
+
+        // Menjalankan fungsi apabila pengguna menukar tempoh laporan
+        document.getElementById("reportPeriod").addEventListener(
+            "change",
+            updateSalesReport
+        );
+
+
+        // Memaparkan laporan jualan keseluruhan apabila halaman dibuka
+        updateSalesReport();
+
+    </script>
+
+</body>
+</html>

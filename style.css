@@ -1,0 +1,561 @@
+
+/* ========================================= */
+/* GENERAL WEBSITE STYLING                   */
+/* ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #765343;
+}
+
+
+/* ========================================= */
+/* LOGIN PAGE STYLING                        */
+/* ========================================= */
+
+/* Background login page */
+.login-page {
+    background-color: #2B1D16;
+    min-height: 100vh;
+}
+
+/* Login card */
+.login-card {
+    background-color: #f5ebdd;
+    border: none;
+    border-radius: 18px;
+    padding: 35px !important;
+}
+
+/* Login image container */
+.login-image {
+    width: 100%;
+    height: 240px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+/* Login image */
+.login-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Login title */
+.login-page .brand-title {
+    font-family: 'Playfair Display', serif;
+    color: #765343;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+/* Decorative fork and lines */
+.title-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.title-decoration span {
+    width: 100px;
+    height: 3px;
+    background-color: #B88646;
+}
+
+.title-decoration div {
+    font-size: 35px;
+    filter: sepia(1) saturate(5) hue-rotate(350deg);
+}
+
+/* Login form input */
+.login-page .form-control {
+    background-color: #fff;
+    border: 1px solid #d8c5ad;
+    border-radius: 8px;
+    padding: 11px;
+}
+
+/* Input focus effect */
+.login-page .form-control:focus {
+    border-color: #B88646;
+    box-shadow: 0 0 5px #B88646;
+}
+
+/* Login button */
+.btn-login {
+    background-color: #B88646 !important;
+    border-color: #B88646 !important;
+    color: #fff !important;
+    border-radius: 8px;
+    padding: 11px;
+    font-weight: bold;
+}
+
+/* Hover login button */
+.btn-login:hover {
+    background-color: #946a35 !important;
+    border-color: #946a35 !important;
+}
+
+/* Login footer */
+.login-footer {
+    color: #D8C5AD !important;
+    font-size: 13px;
+}
+
+
+/* ========================================= */
+/* DASHBOARD PAGE STYLING                    */
+/* ========================================= */
+
+.dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f5ebdd;
+}
+
+/* Dashboard heading */
+.dashboard-page .brand-title {
+    font-family: 'Playfair Display', serif;
+    color: #765343;
+}
+
+/* Dashboard paragraph */
+.dashboard-page p {
+    color: #8b7968;
+    font-size: 13px;
+}
+
+/* Dashboard cards */
+.dashboard-page .card {
+    background-color: #fffaf6;
+    border: 1px solid #dfcfb8;
+    border-radius: 12px;
+}
+
+/* Dashboard card headings */
+.dashboard-page .card h6 {
+    color: #765343;
+    font-weight: 600;
+}
+
+/* Dashboard card values */
+.dashboard-page .card h2 {
+    color: #B88646;
+    font-weight: 700;
+}
+
+/* Dashboard section headings */
+.dashboard-page h3 {
+    font-family: 'Playfair Display', serif;
+    color: #765343;
+    font-weight: 600;
+}
+
+/* Dashboard chart size */
+.dashboard-page #saleChart {
+    width: 100%;
+    height: 350px !important;
+}
+
+/* Dashboard table heading */
+.dashboard-page table thead th {
+    background-color: #f5ebdd;
+    color: #765343;
+    font-size: 13px;
+}
+
+/* Dashboard footer */
+.dashboard-page footer {
+    font-size: 12px;
+}
+
+
+/* ========================================= */
+/* SIDEBAR NAVIGATION                        */
+/* ========================================= */
+
+/* Sidebar di sebelah kiri */
+.dashboard-sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #2B1D16;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 18px;
+    z-index: 1000;
+    border-right: 2px solid #B88646;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Nama restaurant */
+.sidebar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: #F5EBDD;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid #806344;
+}
+
+/* Senarai menu */
+.sidebar-menu {
+    list-style: none;
+    padding: 25px 0 0;
+    margin: 0;
+}
+
+/* Jarak setiap menu */
+.sidebar-menu li {
+    margin-bottom: 12px;
+}
+
+/* Link navigation */
+.sidebar-link {
+    display: block;
+    color: #E8D8C3;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Ikon menu */
+.sidebar-link span {
+    display: inline-block;
+    width: 28px;
+    font-size: 16px;
+}
+
+/* Hover effect */
+.sidebar-link:hover {
+    background-color: #4A3427;
+    color: #D8AE68;
+}
+
+/* Menu aktif */
+.sidebar-link.active {
+    background-color: #B88646;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* Logout di bahagian bawah */
+.sidebar-logout {
+    margin-top: auto;
+    border-top: 1px solid #806344;
+    padding-top: 18px;
+}
+
+/* Kandungan dashboard di sebelah kanan */
+.dashboard-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f5ebdd;
+}
+
+
+/* ========================================= */
+/* RESPONSIVE DESIGN - TABLET                */
+/* ========================================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-sidebar {
+        width: 190px;
+        padding: 25px 12px;
+    }
+
+    .sidebar-brand {
+        font-size: 19px;
+    }
+
+    .dashboard-content {
+        margin-left: 190px;
+    }
+
+    .dashboard-content main {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    .login-card {
+        padding: 25px !important;
+    }
+
+}
+
+
+/* ========================================= */
+/* RESPONSIVE DESIGN - MOBILE               */
+/* ========================================= */
+
+@media (max-width: 480px) {
+
+    .dashboard-sidebar {
+        width: 150px;
+        padding: 20px 8px;
+    }
+
+    .sidebar-brand {
+        font-size: 16px;
+    }
+
+    .sidebar-link {
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+    .dashboard-content {
+        margin-left: 150px;
+    }
+
+    .login-page .brand-title {
+        font-size: 30px;
+    }
+
+    .login-image {
+        height: 180px;
+    }
+
+    .title-decoration span {
+        width: 60px;
+    }
+
+}
+
+
+/* =================================
+   SIDEBAR NAVIGATION
+================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #2B1D16;
+    color: #fff;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar-brand h4 {
+    font-family: 'Playfair Display', serif;
+    color: #D6B477;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.sidebar-brand p {
+    color: #D8C8B5;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.sidebar-menu {
+    padding: 20px 12px;
+}
+
+.sidebar-menu a {
+    display: block;
+    color: #F5EBDD;
+    text-decoration: none;
+    padding: 13px 18px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background-color: #B88646;
+    color: #fff;
+}
+
+.sidebar-menu .logout-link {
+    margin-top: 25px;
+    color: #E8A09A;
+}
+
+/* Ruang untuk kandungan utama */
+.dashboard-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    background-color: #F5EBDD;
+}
+
+/* Paparan tablet dan telefon */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 150px;
+    }
+
+    .sidebar-menu a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .dashboard-content {
+        margin-left: 150px;
+        width: calc(100% - 150px);
+    }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+   Paparan telefon
+========================================== */
+
+@media (max-width: 576px) {
+
+    /* Sidebar bertukar menjadi bahagian atas */
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding-bottom: 10px;
+    }
+
+    .sidebar-brand {
+        padding: 15px 10px;
+    }
+
+    .sidebar-brand h4 {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .sidebar-brand p {
+        font-size: 11px;
+    }
+
+    /* Susun menu secara mendatar */
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .sidebar-menu a {
+        display: inline-block;
+        font-size: 12px;
+        padding: 9px 12px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .sidebar-menu .logout-link {
+        margin-top: 0;
+    }
+
+    /* Content menggunakan keseluruhan skrin */
+    .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .dashboard-content main {
+        padding: 16px !important;
+    }
+
+    /* Tajuk halaman */
+    .dashboard-content h2 {
+        font-size: 23px;
+    }
+
+    .dashboard-content p {
+        font-size: 13px;
+    }
+
+    /* Butang Add Category */
+    .dashboard-content .btn-success {
+        font-size: 13px;
+    }
+
+    /* Summary cards */
+    .dashboard-card {
+        padding: 15px !important;
+    }
+
+    .dashboard-card h3 {
+        font-size: 24px;
+    }
+
+    /* Category table */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        min-width: 520px;
+        font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 8px;
+        vertical-align: middle;
+    }
+
+    /* Butang Edit dan Delete */
+    .table .btn {
+        font-size: 11px;
+        padding: 5px 8px;
+        margin: 2px;
+    }
+
+    /* Search bar */
+    #searchCategory {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+        font-size: 11px;
+    }
+}
+
+

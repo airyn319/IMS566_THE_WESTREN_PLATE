@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Western Plate - Categories Management">
+    <title>Categories | The Western Plate</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h4>The Western Plate</h4>
+            <p>Restaurant Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="menus.html">Products</a>
+            <a href="categories.html" class="active">Categories</a>
+            <a href="orders.html">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="reports.html">Sales Reports</a>
+            <a href="index.html" class="logout-link">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <main class="container-fluid p-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                <div>
+                    <h2 class="fw-bold">Categories Management</h2>
+                    <p class="text-secondary mb-0">
+                        Manage and organise your restaurant food categories.
+                    </p>
+                </div>
+
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                    + Add New Category
+                </button>
+            </div>
+
+            <!-- CATEGORY SUMMARY -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Total Categories</p>
+                        <h3 class="fw-bold" id="totalCategories">6</h3>
+                        <small class="text-secondary">All food categories</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Active Categories</p>
+                        <h3 class="fw-bold text-success" id="activeCategories">5</h3>
+                        <small class="text-secondary">Currently available</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card dashboard-card p-3 h-100">
+                        <p class="text-secondary mb-2">Inactive Categories</p>
+                        <h3 class="fw-bold text-danger" id="inactiveCategories">1</h3>
+                        <small class="text-secondary">Currently unavailable</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CATEGORY MANAGEMENT TABLE -->
+            <div class="card dashboard-card p-4">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">Food Categories</h5>
+                        <p class="text-secondary small mb-0">
+                            View and manage restaurant food categories.
+                        </p>
+                    </div>
+
+                    <!-- SEARCH CATEGORY -->
+                    <div style="max-width: 300px; width: 100%;">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="searchCategory"
+                            placeholder="Search category..."
+                        >
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Total Products</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTable">
+
+                            <tr>
+                                <td>1</td>
+                                <td class="category-name fw-semibold">Main Course</td>
+                                <td>Steak, chicken chop and other main dishes</td>
+                                <td>8</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td class="category-name fw-semibold">Pasta</td>
+                                <td>Various pasta dishes and Italian meals</td>
+                                <td>5</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td class="category-name fw-semibold">Pizza</td>
+                                <td>Classic and special homemade pizzas</td>
+                                <td>4</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td class="category-name fw-semibold">Appetizer</td>
+                                <td>Snacks and starters before main meals</td>
+                                <td>3</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td class="category-name fw-semibold">Beverage</td>
+                                <td>Cold drinks, juices and refreshments</td>
+                                <td>5</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>6</td>
+                                <td class="category-name fw-semibold">Dessert</td>
+                                <td>Cakes, ice cream and sweet treats</td>
+                                <td>0</td>
+                                <td><span class="badge bg-danger">Inactive</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="noCategoryMessage" class="text-center text-secondary mt-3" style="display: none;">
+                    No category found.
+                </p>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="text-center text-secondary py-3">
+            © 2026 The Western Plate. All Rights Reserved.
+        </footer>
+
+    </div>
+
+
+    <!-- ADD CATEGORY MODAL -->
+    <div class="modal fade" id="addCategoryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Add New Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="addCategoryForm">
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="newCategoryName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="newCategoryDescription" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="newCategoryStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Add Category</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- EDIT CATEGORY MODAL -->
+    <div class="modal fade" id="editCategoryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Edit Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="editCategoryForm">
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="editCategoryName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="editCategoryDescription" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="editCategoryStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Mengambil elemen penting daripada halaman
+        const categoryTable = document.getElementById("categoryTable");
+        const searchCategory = document.getElementById("searchCategory");
+
+        // Menyimpan kategori yang sedang dipilih untuk diedit
+        let selectedCategory = null;
+
+        // Mengira jumlah kategori mengikut status
+        function updateCategorySummary() {
+            const rows = categoryTable.querySelectorAll("tr");
+
+            let active = 0;
+            let inactive = 0;
+
+            rows.forEach(row => {
+                const status = row.querySelector(".badge").textContent.trim();
+
+                if (status === "Active") {
+                    active++;
+                } else {
+                    inactive++;
+                }
+            });
+
+            document.getElementById("totalCategories").textContent = rows.length;
+            document.getElementById("activeCategories").textContent = active;
+            document.getElementById("inactiveCategories").textContent = inactive;
+        }
+
+        // Mengemas kini nombor turutan kategori
+        function updateCategoryNumbers() {
+            const rows = categoryTable.querySelectorAll("tr");
+
+            rows.forEach((row, index) => {
+                row.cells[0].textContent = index + 1;
+            });
+        }
+
+        // Fungsi carian kategori
+        function filterCategories() {
+            const keyword = searchCategory.value.toLowerCase();
+            const rows = categoryTable.querySelectorAll("tr");
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const categoryName = row.querySelector(".category-name").textContent.toLowerCase();
+                const description = row.cells[2].textContent.toLowerCase();
+
+                const matched = categoryName.includes(keyword) || description.includes(keyword);
+
+                row.style.display = matched ? "" : "none";
+
+                if (matched) {
+                    visibleCount++;
+                }
+            });
+
+            document.getElementById("noCategoryMessage").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        searchCategory.addEventListener("input", filterCategories);
+
+        // Menambah kategori baharu
+        document.getElementById("addCategoryForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("newCategoryName").value.trim();
+            const description = document.getElementById("newCategoryDescription").value.trim();
+            const status = document.getElementById("newCategoryStatus").value;
+
+            if (!name || !description) {
+                return;
+            }
+
+            // Mengelakkan nama kategori yang sama
+            const existingNames = [...categoryTable.querySelectorAll(".category-name")]
+                .map(item => item.textContent.toLowerCase());
+
+            if (existingNames.includes(name.toLowerCase())) {
+                alert("This category already exists!");
+                return;
+            }
+
+            const badgeClass = status === "Active" ? "bg-success" : "bg-danger";
+
+            const newRow = document.createElement("tr");
+
+            newRow.innerHTML = `
+                <td></td>
+                <td class="category-name fw-semibold"></td>
+                <td></td>
+                <td>0</td>
+                <td><span class="badge ${badgeClass}">${status}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                </td>
+            `;
+
+            // Memasukkan maklumat pengguna sebagai teks
+            newRow.cells[1].textContent = name;
+            newRow.cells[2].textContent = description;
+
+            categoryTable.appendChild(newRow);
+
+            updateCategoryNumbers();
+            updateCategorySummary();
+            filterCategories();
+
+            document.getElementById("addCategoryForm").reset();
+
+            bootstrap.Modal.getInstance(document.getElementById("addCategoryModal")).hide();
+
+            alert("New category added successfully!");
+        });
+
+        // Mengendalikan fungsi Edit dan Delete untuk semua kategori
+        categoryTable.addEventListener("click", function(event) {
+
+            const row = event.target.closest("tr");
+
+            if (!row) return;
+
+            // Membuka borang Edit
+            if (event.target.classList.contains("edit-btn")) {
+                selectedCategory = row;
+
+                document.getElementById("editCategoryName").value = row.cells[1].textContent;
+                document.getElementById("editCategoryDescription").value = row.cells[2].textContent;
+                document.getElementById("editCategoryStatus").value = row.querySelector(".badge").textContent.trim();
+
+                const editModal = new bootstrap.Modal(document.getElementById("editCategoryModal"));
+                editModal.show();
+            }
+
+            // Memadam kategori
+            if (event.target.classList.contains("delete-btn")) {
+                const categoryName = row.cells[1].textContent;
+
+                if (confirm(`Are you sure you want to delete "${categoryName}"?`)) {
+                    row.remove();
+
+                    updateCategoryNumbers();
+                    updateCategorySummary();
+                    filterCategories();
+                }
+            }
+        });
+
+        // Menyimpan perubahan kategori yang telah diedit
+        document.getElementById("editCategoryForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!selectedCategory) return;
+
+            const name = document.getElementById("editCategoryName").value.trim();
+            const description = document.getElementById("editCategoryDescription").value.trim();
+            const status = document.getElementById("editCategoryStatus").value;
+
+            if (!name || !description) {
+                return;
+            }
+
+            // Mengelakkan nama kategori yang sama
+            const duplicate = [...categoryTable.querySelectorAll(".category-name")]
+                .some(item =>
+                    item !== selectedCategory.querySelector(".category-name") &&
+                    item.textContent.toLowerCase() === name.toLowerCase()
+                );
+
+            if (duplicate) {
+                alert("This category name already exists!");
+                return;
+            }
+
+            selectedCategory.cells[1].textContent = name;
+            selectedCategory.cells[2].textContent = description;
+
+            const badge = selectedCategory.querySelector(".badge");
+            badge.textContent = status;
+            badge.className = status === "Active"
+                ? "badge bg-success"
+                : "badge bg-danger";
+
+            updateCategorySummary();
+            filterCategories();
+
+            bootstrap.Modal.getInstance(document.getElementById("editCategoryModal")).hide();
+
+            alert("Category updated successfully!");
+            selectedCategory = null;
+        });
+
+        // Memaparkan jumlah kategori semasa halaman dibuka
+        updateCategorySummary();
+    </script>
+
+</body>
+</html>
